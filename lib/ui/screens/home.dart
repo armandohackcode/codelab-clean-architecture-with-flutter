@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:free_books/repository/book_repository.dart';
-import 'package:free_books/widgets/card_horizontal.dart';
-import 'package:free_books/widgets/card_vertical.dart';
+import 'package:free_books/infrastructure/repositories/book_repository.dart';
+import 'package:free_books/ui/widgets/card_horizontal.dart';
+import 'package:free_books/ui/widgets/card_vertical.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});

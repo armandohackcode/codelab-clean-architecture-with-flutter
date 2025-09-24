@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:free_books/models/book.dart';
-import 'package:free_books/models/download_result.dart';
-import 'package:free_books/repository/guterber_downloader.dart';
-import 'package:free_books/screens/book_reader.dart';
+import 'package:free_books/infrastructure/models/book.dart';
+import 'package:free_books/infrastructure/models/download_result.dart';
+import 'package:free_books/infrastructure/repositories/guterber_downloader.dart';
+import 'package:free_books/ui/screens/book_reader.dart';
 
 class BookDetail extends StatefulWidget {
   const BookDetail({super.key, required this.book});

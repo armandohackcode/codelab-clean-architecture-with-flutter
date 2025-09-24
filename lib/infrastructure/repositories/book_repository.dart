@@ -1,5 +1,5 @@
-import 'package:free_books/data/book_local.dart';
-import 'package:free_books/models/book.dart';
+import 'package:free_books/infrastructure/book_local.dart';
+import 'package:free_books/infrastructure/models/book.dart';
 
 class BookRepository {
   static Future<List<Book>> fetchBooks() async {

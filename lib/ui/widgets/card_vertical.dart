@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:free_books/models/book.dart';
-import 'package:free_books/screens/book_detail.dart';
+import 'package:free_books/infrastructure/models/book.dart';
+import 'package:free_books/ui/screens/book_detail.dart';
 
 class CardVertical extends StatelessWidget {
   const CardVertical({super.key, required this.book});

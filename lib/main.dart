@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:free_books/screens/home.dart';
+import 'package:free_books/ui/screens/home.dart';
 
 void main() {
   runApp(const MainApp());
