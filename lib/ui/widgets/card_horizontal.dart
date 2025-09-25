@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:free_books/infrastructure/models/book.dart';
+import 'package:free_books/infrastructure/models/book_model.dart';
 import 'package:free_books/ui/screens/book_detail.dart';
 
 class CardHorizontal extends StatelessWidget {
   const CardHorizontal({super.key, required this.book});
-  final Book book;
+  final BookModel book;
   @override
   Widget build(BuildContext context) {
     return InkWell(
