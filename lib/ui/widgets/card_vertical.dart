@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:free_books/infrastructure/models/book_model.dart';
+import 'package:free_books/domain/entities/book.dart';
 import 'package:free_books/ui/screens/book_detail.dart';
 
 class CardVertical extends StatelessWidget {
   const CardVertical({super.key, required this.book});
-  final BookModel book;
+  final Book book;
 
   @override
   Widget build(BuildContext context) {

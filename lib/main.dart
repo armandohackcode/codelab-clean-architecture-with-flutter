@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:free_books/core/di/service_locator.dart';
 import 'package:free_books/core/theme/app_theme.dart';
+import 'package:free_books/ui/blocs/books/popular_books_cubit.dart';
+import 'package:free_books/ui/blocs/books/recommended_books_cubit.dart';
+import 'package:free_books/ui/blocs/books/search_books_cubit.dart';
 import 'package:free_books/ui/screens/home.dart';
 
 void main() {
+  setupLocator();
   runApp(const MainApp());
 }
 
@@ -11,6 +17,13 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: AppTheme.getTheme(), home: Home());
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => sl<PopularBooksCubit>()),
+        BlocProvider(create: (context) => sl<RecommendedBooksCubit>()),
+        BlocProvider(create: (context) => sl<SearchBooksCubit>()),
+      ],
+      child: MaterialApp(theme: AppTheme.getTheme(), home: Home()),
+    );
   }
 }
