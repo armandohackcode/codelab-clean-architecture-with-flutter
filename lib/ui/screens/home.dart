@@ -57,7 +57,6 @@ class _HomeState extends State<Home> {
               padding: const EdgeInsets.only(left: 15, right: 15),
               child: TextField(
                 controller: _searchCtrl,
-                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: 'Search books...',
                   prefixIcon: const Icon(

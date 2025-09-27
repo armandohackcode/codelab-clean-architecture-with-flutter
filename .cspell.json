@@ -6,6 +6,7 @@
     ],
     "words": [
         "epub",
+        "Gutendex",
         "guterber",
         "kably",
         "Mobipocket",
@@ -14,6 +15,6 @@
     ],
     "ignorePaths": [
         "lib/models/book.dart",
-        "lib/data/book_local.dart"
+        "lib/infrastructure/book_local.dart"
     ]
 }

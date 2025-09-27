@@ -5,9 +5,12 @@ import 'package:free_books/core/theme/app_theme.dart';
 import 'package:free_books/ui/blocs/books/popular_books_cubit.dart';
 import 'package:free_books/ui/blocs/books/recommended_books_cubit.dart';
 import 'package:free_books/ui/blocs/books/search_books_cubit.dart';
+import 'package:free_books/ui/blocs/download/download_cubit.dart';
+import 'package:free_books/ui/blocs/simple_bloc.dart';
 import 'package:free_books/ui/screens/home.dart';
 
 void main() {
+  Bloc.observer = SimpleBlocObserver();
   setupLocator();
   runApp(const MainApp());
 }
@@ -22,6 +25,7 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (context) => sl<PopularBooksCubit>()),
         BlocProvider(create: (context) => sl<RecommendedBooksCubit>()),
         BlocProvider(create: (context) => sl<SearchBooksCubit>()),
+        BlocProvider(create: (context) => sl<DownloadCubit>()),
       ],
       child: MaterialApp(theme: AppTheme.getTheme(), home: Home()),
     );

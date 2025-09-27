@@ -1,9 +1,8 @@
 import 'dart:convert';
-
 import 'package:free_books/domain/entities/book.dart';
 
 ApiResponseModel apiResponseFromJson(String str) =>
-    ApiResponseModel.fromJson(json.decode(str));
+    ApiResponseModel.fromJson(json.decode(str) as Map<String, dynamic>);
 
 String apiResponseToJson(ApiResponseModel data) => json.encode(data.toJson());
 
@@ -34,12 +33,13 @@ class ApiResponseModel {
 
   factory ApiResponseModel.fromJson(Map<String, dynamic> json) =>
       ApiResponseModel(
-        count: json["count"],
-        next: json["next"],
-        previous: json["previous"],
-        results: List<BookModel>.from(
-          json["results"].map((x) => BookModel.fromJson(x)),
-        ),
+        count: (json["count"] as int?) ?? 0,
+        next: json["next"] as String?,
+        previous: json["previous"] as String?,
+        results: (json["results"] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(BookModel.fromJson)
+            .toList(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -58,7 +58,7 @@ class BookModel {
   List<AuthorModel> translators;
   List<String> subjects;
   List<String> bookshelves;
-  List<Language> languages;
+  List<String> languages;
   bool copyright;
   String mediaType;
   FormatsModel formats;
@@ -87,7 +87,7 @@ class BookModel {
     List<AuthorModel>? translators,
     List<String>? subjects,
     List<String>? bookshelves,
-    List<Language>? languages,
+    List<String>? languages,
     bool? copyright,
     String? mediaType,
     FormatsModel? formats,
@@ -108,24 +108,29 @@ class BookModel {
   );
 
   factory BookModel.fromJson(Map<String, dynamic> json) => BookModel(
-    id: json["id"],
-    title: json["title"],
-    authors: List<AuthorModel>.from(
-      json["authors"].map((x) => AuthorModel.fromJson(x)),
+    id: (json["id"] as int?) ?? -1,
+    title: (json["title"] as String?) ?? '',
+    authors: (json["authors"] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(AuthorModel.fromJson)
+        .toList(),
+    summaries: (json["summaries"] as List<dynamic>? ?? const []).cast<String>(),
+    translators: (json["translators"] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(AuthorModel.fromJson)
+        .toList(),
+    subjects: (json["subjects"] as List<dynamic>? ?? const []).cast<String>(),
+    bookshelves: (json["bookshelves"] as List<dynamic>? ?? const [])
+        .cast<String>(),
+    languages: (json["languages"] as List<dynamic>? ?? const [])
+        .whereType<String>()
+        .toList(),
+    copyright: (json["copyright"] as bool?) ?? false,
+    mediaType: (json["media_type"] as String?) ?? 'Text',
+    formats: FormatsModel.fromJson(
+      (json["formats"] as Map<String, dynamic>? ?? const {}),
     ),
-    summaries: List<String>.from(json["summaries"].map((x) => x)),
-    translators: List<AuthorModel>.from(
-      json["translators"].map((x) => AuthorModel.fromJson(x)),
-    ),
-    subjects: List<String>.from(json["subjects"].map((x) => x)),
-    bookshelves: List<String>.from(json["bookshelves"].map((x) => x)),
-    languages: List<Language>.from(
-      json["languages"].map((x) => languageValues.map[x]!),
-    ),
-    copyright: json["copyright"],
-    mediaType: json["media_type"],
-    formats: FormatsModel.fromJson(json["formats"]),
-    downloadCount: json["download_count"],
+    downloadCount: (json["download_count"] as int?) ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -136,14 +141,12 @@ class BookModel {
     "translators": List<dynamic>.from(translators.map((x) => x.toJson())),
     "subjects": List<dynamic>.from(subjects.map((x) => x)),
     "bookshelves": List<dynamic>.from(bookshelves.map((x) => x)),
-    "languages": List<dynamic>.from(
-      languages.map((x) => languageValues.reverse[x]),
-    ),
     "copyright": copyright,
     "media_type": mediaType,
     "formats": formats.toJson(),
     "download_count": downloadCount,
   };
+
   Book toEntity() => Book(
     id: id,
     title: title,
@@ -179,9 +182,9 @@ class AuthorModel {
       );
 
   factory AuthorModel.fromJson(Map<String, dynamic> json) => AuthorModel(
-    name: json["name"],
-    birthYear: json["birth_year"],
-    deathYear: json["death_year"],
+    name: json["name"] as String?,
+    birthYear: json["birth_year"] as int?,
+    deathYear: json["death_year"] as int?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -189,6 +192,7 @@ class AuthorModel {
     "birth_year": birthYear,
     "death_year": deathYear,
   };
+
   Author toEntity() =>
       Author(name: name, birthYear: birthYear, deathYear: deathYear);
 }
@@ -199,7 +203,7 @@ class FormatsModel {
   String? applicationXMobipocketEbook;
   String? textPlainCharsetUsAscii;
   String? applicationRdfXml;
-  String imageJpeg;
+  String? imageJpeg;
   String? applicationOctetStream;
   String? textHtmlCharsetUtf8;
   String? textPlainCharsetUtf8;
@@ -242,15 +246,16 @@ class FormatsModel {
   );
 
   factory FormatsModel.fromJson(Map<String, dynamic> json) => FormatsModel(
-    textHtml: json["text/html"],
-    applicationEpubZip: json["application/epub+zip"],
-    applicationXMobipocketEbook: json["application/x-mobipocket-ebook"],
-    textPlainCharsetUsAscii: json["text/plain; charset=us-ascii"],
-    applicationRdfXml: json["application/rdf+xml"],
-    imageJpeg: json["image/jpeg"],
-    applicationOctetStream: json["application/octet-stream"],
-    textHtmlCharsetUtf8: json["text/html; charset=utf-8"],
-    textPlainCharsetUtf8: json["text/plain; charset=utf-8"],
+    textHtml: json["text/html"] as String?,
+    applicationEpubZip: json["application/epub+zip"] as String?,
+    applicationXMobipocketEbook:
+        json["application/x-mobipocket-ebook"] as String?,
+    textPlainCharsetUsAscii: json["text/plain; charset=us-ascii"] as String?,
+    applicationRdfXml: json["application/rdf+xml"] as String?,
+    imageJpeg: (json["image/jpeg"] ?? json["image/jpg"] ?? '') as String?,
+    applicationOctetStream: json["application/octet-stream"] as String?,
+    textHtmlCharsetUtf8: json["text/html; charset=utf-8"] as String?,
+    textPlainCharsetUtf8: json["text/plain; charset=utf-8"] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -271,7 +276,7 @@ class FormatsModel {
     applicationXMobipocketEbook: applicationXMobipocketEbook,
     textPlainCharsetUsAscii: textPlainCharsetUsAscii,
     applicationRdfXml: applicationRdfXml,
-    imageJpeg: imageJpeg,
+    imageJpeg: imageJpeg ?? '',
     applicationOctetStream: applicationOctetStream,
     textHtmlCharsetUtf8: textHtmlCharsetUtf8,
     textPlainCharsetUtf8: textPlainCharsetUtf8,

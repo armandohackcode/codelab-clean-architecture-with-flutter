@@ -6,7 +6,7 @@ class Book {
   final List<Author> translators;
   final List<String> subjects;
   final List<String> bookshelves;
-  final List<Language> languages;
+  final List<String> languages;
   final bool copyright;
   final String mediaType;
   final Formats formats;
@@ -35,7 +35,7 @@ class Book {
     List<Author>? translators,
     List<String>? subjects,
     List<String>? bookshelves,
-    List<Language>? languages,
+    List<String>? languages,
     bool? copyright,
     String? mediaType,
     Formats? formats,
@@ -121,24 +121,4 @@ class Formats {
     textHtmlCharsetUtf8: textHtmlCharsetUtf8 ?? this.textHtmlCharsetUtf8,
     textPlainCharsetUtf8: textPlainCharsetUtf8 ?? this.textPlainCharsetUtf8,
   );
-}
-
-enum Language { en, es, fr }
-
-final languageValues = EnumValues({
-  "en": Language.en,
-  "es": Language.es,
-  "fr": Language.fr,
-});
-
-class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
-
-  EnumValues(this.map);
-
-  Map<T, String> get reverse {
-    reverseMap = map.map((k, v) => MapEntry(v, k));
-    return reverseMap;
-  }
 }
