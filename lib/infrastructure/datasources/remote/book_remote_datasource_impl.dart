@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:free_books/core/errors/app_service_exception.dart';
-import 'package:free_books/infrastructure/datasources/book_remote_datasource.dart';
+import 'package:free_books/infrastructure/datasources/remote/book_remote_datasource.dart';
 import 'package:free_books/infrastructure/models/book_model.dart';
 
 class BookRemoteDatasourceImpl implements BookRemoteDataSource {

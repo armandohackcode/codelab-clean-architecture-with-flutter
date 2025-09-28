@@ -2,6 +2,7 @@ import 'dart:ui';
 
 class AppColors {
   static const Color primaryColor = Color(0xff308DFF);
+  static const Color secondaryColor = Color.fromARGB(255, 18, 72, 139);
   static const Color fillColor = Color(0xFFE2E8F0);
   static const Color fillTextInputColor = Color(0xFFE2E8F0);
   static const Color cardColor = Color(0xffEDEEEE);

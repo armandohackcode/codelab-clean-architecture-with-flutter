@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:free_books/core/di/service_locator.dart';
+import 'package:free_books/core/routes/app_router.dart';
+import 'package:free_books/core/theme/app_colors.dart';
 import 'package:free_books/domain/entities/book.dart';
-import 'package:free_books/domain/value_objects/download_result.dart'; // BookFormat
+import 'package:free_books/domain/value_objects/book_reader_arg.dart';
+import 'package:free_books/domain/value_objects/download_result.dart';
 import 'package:free_books/ui/blocs/download/download_cubit.dart';
-import 'package:free_books/ui/screens/book_reader.dart';
+import 'package:free_books/ui/widgets/buttons/custom_button.dart';
+import 'package:free_books/ui/widgets/buttons/custom_icon_button.dart';
+import 'package:free_books/ui/widgets/fallbacks/cover_fallback.dart';
+import 'package:free_books/ui/widgets/typography/custom_text.dart';
+import 'package:go_router/go_router.dart';
 
 class BookDetail extends StatelessWidget {
   const BookDetail({super.key, required this.book});
@@ -12,20 +18,7 @@ class BookDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => sl<DownloadCubit>(),
-      child: _BookDetailView(book: book),
-    );
-  }
-}
-
-class _BookDetailView extends StatelessWidget {
-  const _BookDetailView({required this.book});
-  final Book book;
-
-  @override
-  Widget build(BuildContext context) {
-    final cover = book.formats.imageJpeg.trim();
+    final cover = book.formats.imageJpeg;
     final hasCover =
         cover.isNotEmpty && (Uri.tryParse(cover)?.hasScheme ?? false);
 
@@ -58,161 +51,48 @@ class _BookDetailView extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
-              // Cover
               Container(
                 padding: const EdgeInsets.all(10),
                 width: MediaQuery.sizeOf(context).width,
                 height: MediaQuery.sizeOf(context).height * 0.3,
-                color: const Color(0xffEDEEEE),
+                color: AppColors.cardColor,
                 child: hasCover
                     ? Image.network(
                         cover,
                         width: 400,
                         height: 400,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const _CoverFallback(),
+                        errorBuilder: (_, __, ___) => const CoverFallback(),
                       )
-                    : const _CoverFallback(),
+                    : const CoverFallback(),
               ),
 
-              // Info
               Padding(
                 padding: const EdgeInsets.all(15),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      book.title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    CustomText.title(book.title),
                     const SizedBox(height: 10),
-                    Text(
-                      authors,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-
+                    CustomText.normal(authors),
                     const SizedBox(height: 16),
-                    Text(
-                      'Genres',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    CustomText.subTitle('Genres'),
                     const SizedBox(height: 6),
-                    Text(shelves),
-
+                    CustomText.normal(shelves),
                     const SizedBox(height: 16),
-                    Text(
-                      'Summary',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    CustomText.subTitle('Summary'),
                     const SizedBox(height: 6),
-                    Text(summary),
-
+                    CustomText.normal(summary),
                     const SizedBox(height: 20),
-
-                    BlocBuilder<DownloadCubit, DownloadState>(
-                      builder: (context, state) {
-                        final downloading = state is DownloadInProgress;
-                        final percent = state is DownloadInProgress
-                            ? state.percent
-                            : 0.0;
-
-                        if (downloading) {
-                          return Column(
-                            children: [
-                              const Center(child: CircularProgressIndicator()),
-                              const SizedBox(height: 8),
-                              Text('download: ${percent.toStringAsFixed(0)}%'),
-                            ],
-                          );
-                        }
-
-                        return Column(
-                          children: [
-                            Center(
-                              child: ElevatedButton(
-                                onPressed: !canDownload
-                                    ? null
-                                    : () async {
-                                        final cubit = context
-                                            .read<DownloadCubit>();
-                                        await cubit.download(
-                                          url: epubUrl,
-                                          bookId: book.id.toString(),
-                                          chosen: BookFormat.epub,
-                                        );
-
-                                        final s = cubit.state;
-                                        if (context.mounted &&
-                                            s is DownloadSuccess) {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) => BookReader(
-                                                title: book.title,
-                                                localFile: s.file,
-                                              ),
-                                            ),
-                                          );
-                                        }
-                                      },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.blue,
-                                  foregroundColor: Colors.white,
-                                  minimumSize: const Size(300, 50),
-                                ),
-                                child: const Text('Read Book'),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-
-                            Center(
-                              child: ElevatedButton.icon(
-                                onPressed: !canDownload
-                                    ? null
-                                    : () async {
-                                        final cubit = context
-                                            .read<DownloadCubit>();
-                                        await cubit.download(
-                                          url: epubUrl,
-                                          bookId: book.id.toString(),
-                                          chosen: BookFormat.epub,
-                                        );
-
-                                        final s = cubit.state;
-                                        if (context.mounted &&
-                                            s is DownloadSuccess) {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(
-                                              content: Text(
-                                                'Downloaded: ${s.file.path}',
-                                              ),
-                                            ),
-                                          );
-                                        }
-                                      },
-                                icon: const Icon(Icons.download),
-                                label: const Text('Download'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.lightBlueAccent,
-                                  foregroundColor: Colors.white,
-                                  minimumSize: const Size(300, 50),
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                    Center(
+                      child: _LoadButtons(
+                        canDownload: canDownload,
+                        epubUrl: epubUrl,
+                        book: book,
+                      ),
                     ),
-
                     const SizedBox(height: 40),
                   ],
                 ),
@@ -225,15 +105,84 @@ class _BookDetailView extends StatelessWidget {
   }
 }
 
-class _CoverFallback extends StatelessWidget {
-  const _CoverFallback();
+class _LoadButtons extends StatelessWidget {
+  const _LoadButtons({
+    required this.canDownload,
+    required this.epubUrl,
+    required this.book,
+  });
+
+  final bool canDownload;
+  final String epubUrl;
+  final Book book;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.black12,
-      alignment: Alignment.center,
-      child: const Icon(Icons.book, size: 40),
+    return BlocBuilder<DownloadCubit, DownloadState>(
+      builder: (context, state) {
+        final isDownloading = state is DownloadInProgress;
+        final percent = state is DownloadInProgress ? state.percent : 0.0;
+
+        if (isDownloading) {
+          return Column(
+            children: [
+              const Center(child: CircularProgressIndicator()),
+              const SizedBox(height: 8),
+              Text('Download: ${percent.toStringAsFixed(0)}%'),
+            ],
+          );
+        }
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomButton(
+              label: 'Read Book',
+              onPressed: !canDownload
+                  ? null
+                  : () async {
+                      final cubit = context.read<DownloadCubit>();
+                      await cubit.download(
+                        url: epubUrl,
+                        bookId: book.id.toString(),
+                        chosen: BookFormat.epub,
+                      );
+
+                      final s = cubit.state;
+                      if (context.mounted && s is DownloadSuccess) {
+                        context.pushNamed(
+                          AppRoute.bookReader.name,
+                          extra: BookReaderArgs(book.title, s.file.path),
+                        );
+                      }
+                    },
+            ),
+            const SizedBox(height: 10),
+            CustomIconButton(
+              icon: const Icon(Icons.download),
+              label: 'Download',
+              onPressed: !canDownload
+                  ? null
+                  : () async {
+                      final cubit = context.read<DownloadCubit>();
+                      await cubit.download(
+                        url: epubUrl,
+                        bookId: book.id.toString(),
+                        chosen: BookFormat.epub,
+                      );
+
+                      final s = cubit.state;
+                      if (context.mounted && s is DownloadSuccess) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Downloaded: ${s.file.path}')),
+                        );
+                      }
+                    },
+            ),
+          ],
+        );
+      },
     );
   }
 }

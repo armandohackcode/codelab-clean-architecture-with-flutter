@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:free_books/core/errors/app_service_exception.dart';
-import 'package:free_books/infrastructure/datasources/file_download_remote_datasources.dart';
+import 'package:free_books/infrastructure/datasources/file_download/file_download_remote_datasources.dart';
 
 class FileDownloadRemoteDatasourcesImp implements FileDownloadRemoteDataSource {
   final Dio dio;

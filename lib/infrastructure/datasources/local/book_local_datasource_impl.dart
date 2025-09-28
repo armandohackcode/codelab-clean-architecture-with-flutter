@@ -1,5 +1,5 @@
 import 'package:free_books/infrastructure/book_local.dart';
-import 'package:free_books/infrastructure/datasources/book_local_datasource.dart';
+import 'package:free_books/infrastructure/datasources/local/book_local_datasource.dart';
 import 'package:free_books/infrastructure/models/book_model.dart';
 
 class BookLocalDataSourceImpl implements BookLocalDataSource {

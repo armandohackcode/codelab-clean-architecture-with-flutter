@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:free_books/domain/repositories/download_repository.dart';
 import 'package:free_books/domain/value_objects/download_result.dart';
-import 'package:free_books/infrastructure/datasources/file_download_remote_datasources.dart';
+import 'package:free_books/infrastructure/datasources/file_download/file_download_remote_datasources.dart';
 import 'package:path_provider/path_provider.dart';
 
 class DownloadRepositoryImpl implements DownloadRepository {

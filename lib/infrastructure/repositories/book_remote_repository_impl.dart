@@ -1,6 +1,6 @@
 import 'package:free_books/domain/entities/book.dart';
 import 'package:free_books/domain/repositories/book_repository.dart';
-import 'package:free_books/infrastructure/datasources/book_remote_datasource.dart';
+import 'package:free_books/infrastructure/datasources/remote/book_remote_datasource.dart';
 
 class BookRemoteRepositoryImpl implements BookRepository {
   final BookRemoteDataSource remote;

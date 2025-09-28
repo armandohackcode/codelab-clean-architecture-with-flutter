@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:free_books/core/theme/app_colors.dart';
 import 'package:free_books/ui/blocs/books/popular_books_cubit.dart';
 import 'package:free_books/ui/blocs/books/recommended_books_cubit.dart';
 import 'package:free_books/ui/blocs/books/search_books_cubit.dart';
-import 'package:free_books/ui/widgets/card_horizontal.dart';
-import 'package:free_books/ui/widgets/card_vertical.dart';
+import 'package:free_books/ui/screens/search_results.dart';
+import 'package:free_books/ui/widgets/cards/card_horizontal.dart';
+import 'package:free_books/ui/widgets/cards/card_vertical.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -61,7 +63,7 @@ class _HomeState extends State<Home> {
                   hintText: 'Search books...',
                   prefixIcon: const Icon(
                     Icons.search,
-                    color: Color(0xFFACB8C9),
+                    color: AppColors.fontSecondaryColor,
                   ),
                   suffixIcon: isSearching
                       ? IconButton(
@@ -91,7 +93,7 @@ class _HomeState extends State<Home> {
         valueListenable: _searchCtrl,
         builder: (_, value, __) {
           final isSearching = value.text.trim().isNotEmpty;
-          return isSearching ? _SearchResults() : _HomeLists();
+          return isSearching ? SearchResults() : _HomeLists();
         },
       ),
     );
@@ -152,22 +154,6 @@ class _HomeLists extends StatelessWidget {
                   ),
                 ),
               ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  elevation: 0,
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(80, 35),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    side: const BorderSide(color: Colors.black),
-                  ),
-                ),
-                onPressed: () {},
-                child: const Text(
-                  "See all",
-                  style: TextStyle(color: Colors.black),
-                ),
-              ),
             ],
           ),
         ),
@@ -193,30 +179,6 @@ class _HomeLists extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _SearchResults extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<SearchBooksCubit, BooksState>(
-      builder: (context, state) {
-        if (state is BooksLoading) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (state is BooksError) {
-          return Center(child: Text(state.message));
-        }
-        if (state is BooksLoaded && state.items.isNotEmpty) {
-          return ListView.builder(
-            itemCount: state.items.length,
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            itemBuilder: (_, i) => CardHorizontal(book: state.items[i]),
-          );
-        }
-        return const Center(child: Text('No results'));
-      },
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:free_books/domain/entities/book.dart';
 import 'package:free_books/domain/repositories/book_repository.dart';
-import 'package:free_books/infrastructure/datasources/book_local_datasource.dart';
+import 'package:free_books/infrastructure/datasources/local/book_local_datasource.dart';
 
 class BookLocalRepositoryImpl implements BookRepository {
   final BookLocalDataSource local;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:free_books/core/routes/app_router.dart';
 import 'package:free_books/domain/entities/book.dart';
-import 'package:free_books/ui/screens/book_detail.dart';
+import 'package:go_router/go_router.dart';
 
 class CardVertical extends StatelessWidget {
   const CardVertical({super.key, required this.book});
@@ -10,14 +11,7 @@ class CardVertical extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) {
-              return BookDetail(book: book);
-            },
-          ),
-        );
+        context.pushNamed(AppRoute.bookDetail.name, extra: book);
       },
       child: Container(
         margin: const EdgeInsets.only(left: 10),
